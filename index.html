@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>包拯培养计划 · 以史为鉴 立德树人</title>
+<meta name="description" content="基于《宋史·包拯传》及历代清官史料，提炼包拯式官员核心特征并制定系统化培养计划。">
+<style>
+:root{
+  --ink:#1a1a2e;
+  --paper:#faf6ef;
+  --paper2:#f3ecdd;
+  --cinnabar:#a62b2b;      /* 朱砂红 */
+  --cinnabar-dark:#7c1d1d;
+  --gold:#b98a2f;
+  --gold-light:#d9b96a;
+  --text:#2b2b2b;
+  --muted:#6b6255;
+  --card:#fffdf8;
+  --line:#e4d9c3;
+  --shadow:0 6px 24px rgba(60,40,10,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  background:var(--paper);color:var(--text);line-height:1.75;
+}
+/* ===== 顶部导航 ===== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(26,26,46,.94);backdrop-filter:blur(6px);
+  display:flex;align-items:center;gap:18px;
+  padding:0 22px;height:60px;overflow-x:auto;white-space:nowrap;
+}
+.nav .brand{color:var(--gold-light);font-weight:700;font-size:17px;letter-spacing:2px;margin-right:8px;flex-shrink:0;}
+.nav a{color:#e8e0d0;text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:6px;transition:.2s;flex-shrink:0;}
+.nav a:hover{background:rgba(217,185,106,.18);color:#fff;}
+/* ===== 头部横幅 ===== */
+.hero{
+  background:linear-gradient(160deg,#1a1a2e 0%,#2c1e3a 55%,#4a1f1f 100%);
+  color:#f5efe2;text-align:center;padding:74px 20px 66px;position:relative;overflow:hidden;
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.14;
+}
+.hero::before{width:340px;height:340px;border:2px solid var(--gold-light);top:-120px;left:-90px;}
+.hero::after{width:220px;height:220px;border:2px solid #c96a5a;bottom:-80px;right:-60px;}
+.hero .seal{
+  display:inline-block;border:2px solid var(--cinnabar);color:#e9b8a8;
+  font-size:15px;letter-spacing:6px;padding:6px 18px;border-radius:4px;margin-bottom:22px;
+  background:rgba(166,43,43,.25);
+}
+.hero h1{font-size:clamp(34px,6vw,56px);letter-spacing:10px;font-weight:800;margin-bottom:14px;text-shadow:0 3px 14px rgba(0,0,0,.5);}
+.hero .sub{font-size:clamp(15px,2.4vw,19px);color:#d9c9a8;letter-spacing:3px;margin-bottom:30px;}
+.hero .poem{
+  display:inline-block;font-size:clamp(15px,2.2vw,18px);line-height:2.1;
+  color:#efe3c8;border-top:1px solid rgba(217,185,106,.4);border-bottom:1px solid rgba(217,185,106,.4);
+  padding:14px 26px;letter-spacing:2px;
+}
+.hero .poem em{font-style:normal;color:var(--gold-light);}
+.hero .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:11px 26px;border-radius:8px;text-decoration:none;font-size:15px;letter-spacing:2px;transition:.25s;
+}
+.btn-primary{background:var(--cinnabar);color:#fff;}
+.btn-primary:hover{background:var(--cinnabar-dark);transform:translateY(-2px);}
+.btn-ghost{border:1px solid var(--gold-light);color:var(--gold-light);}
+.btn-ghost:hover{background:rgba(217,185,106,.15);}
+/* ===== 通用版式 ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+section{padding:64px 0 58px;}
+section:nth-of-type(even){background:var(--paper2);}
+.sec-tag{color:var(--cinnabar);font-size:14px;letter-spacing:4px;margin-bottom:8px;font-weight:700;}
+.sec-title{font-size:clamp(24px,4vw,32px);letter-spacing:4px;color:var(--ink);margin-bottom:6px;font-weight:800;}
+.sec-title .num{color:var(--gold);font-size:.75em;margin-right:10px;}
+.sec-desc{color:var(--muted);font-size:15px;margin-bottom:34px;max-width:760px;}
+.divider{width:64px;height:3px;background:linear-gradient(90deg,var(--cinnabar),var(--gold));margin:14px 0 0;border-radius:2px;}
+/* ===== 卡片 ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:24px 26px;}
+.grid{display:grid;gap:20px;}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+/* ===== 档案表 ===== */
+.profile-table{width:100%;border-collapse:collapse;font-size:15px;}
+.profile-table th,.profile-table td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top;}
+.profile-table th{background:var(--paper2);color:var(--ink);width:130px;font-weight:700;white-space:nowrap;}
+.quote-card{border-left:4px solid var(--gold);background:#fdf9ef;padding:14px 18px;border-radius:0 8px 8px 0;margin-top:12px;font-size:14.5px;color:#5a4c33;}
+.quote-card b{color:var(--cinnabar-dark);}
+/* ===== 特征卡片 ===== */
+.trait{position:relative;padding-top:30px;transition:.25s;}
+.trait:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(60,40,10,.16);}
+.trait .idx{
+  position:absolute;top:-16px;left:22px;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(145deg,var(--cinnabar),var(--cinnabar-dark));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
+  box-shadow:0 4px 10px rgba(124,29,29,.4);
+}
+.trait h3{font-size:18.5px;color:var(--ink);letter-spacing:2px;margin-bottom:10px;}
+.trait .src{font-size:13px;color:var(--gold-dark,#8a6a1f);background:#f7edd6;display:inline-block;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.trait p{font-size:14.5px;color:#4a443a;}
+.trait .map{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);}
+.trait .map b{color:var(--cinnabar);}
+/* ===== 表格 ===== */
+.table-scroll{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);}
+table.data{width:100%;border-collapse:collapse;background:var(--card);font-size:14.5px;min-width:720px;}
+table.data th{
+  background:linear-gradient(145deg,#2c1e3a,#3a2545);color:#f0e6d2;padding:12px 14px;text-align:left;
+  letter-spacing:1px;font-weight:700;white-space:nowrap;
+}
+table.data td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top;}
+table.data tr:nth-child(even) td{background:#faf5ea;}
+table.data tr:hover td{background:#f5ecd8;}
+table.data .quote{color:var(--cinnabar-dark);font-style:normal;}
+/* ===== 时间线 ===== */
+.timeline{position:relative;margin-top:10px;padding-left:30px;}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(180deg,var(--gold),var(--cinnabar));border-radius:2px;}
+.tl-item{position:relative;margin-bottom:34px;}
+.tl-item::before{
+  content:"";position:absolute;left:-27px;top:8px;width:15px;height:15px;border-radius:50%;
+  background:var(--card);border:4px solid var(--cinnabar);
+}
+.tl-item h3{font-size:19px;color:var(--ink);letter-spacing:2px;margin-bottom:4px;}
+.tl-item .phase-tag{display:inline-block;background:var(--cinnabar);color:#fff;font-size:12px;padding:2px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:2px;}
+.tl-item .goal{color:var(--muted);font-size:14.5px;margin-bottom:14px;}
+.module{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:14px;}
+.module b{color:var(--cinnabar-dark);margin-right:8px;}
+.module .src{color:var(--gold-dark,#8a6a1f);font-size:12.5px;display:block;margin-top:4px;}
+.module .exam{color:#3f6b4a;font-size:12.5px;display:block;margin-top:2px;}
+.exit{margin-top:8px;background:#eef4ec;border:1px solid #cfe0cf;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#2f5238;}
+.exit b{color:#1f4229;}
+/* ===== 矩阵 ===== */
+.matrix td:nth-child(2){font-weight:700;color:var(--ink);white-space:nowrap;}
+/* ===== 警示卡 ===== */
+.warn-card{border-left:4px solid #b0812f;background:#fdf6e3;}
+.warn-card h3{color:#8a5a12;font-size:16.5px;margin-bottom:8px;}
+.warn-card p{font-size:14px;color:#5a4c33;}
+/* ===== 页脚 ===== */
+footer{background:var(--ink);color:#c9bda5;text-align:center;padding:40px 20px;font-size:13.5px;line-height:2;}
+footer .srcs{max-width:860px;margin:0 auto 14px;color:#9a8f78;font-size:12.5px;}
+.backtop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--cinnabar);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;box-shadow:0 4px 14px rgba(124,29,29,.4);opacity:.85;z-index:60;}
+.backtop:hover{opacity:1;}
+@media (max-width:640px){
+  .nav{gap:10px;}
+  section{padding:48px 0 42px;}
+  .hero{padding:56px 16px 50px;}
+}
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav" id="top">
+  <span class="brand">⚖ 包拯培养计划</span>
+  <a href="#profile">人物档案</a>
+  <a href="#peers">同类型参照</a>
+  <a href="#traits">八大特征</a>
+  <a href="#plan">培养总纲</a>
+  <a href="#phases">分阶段方案</a>
+  <a href="#matrix">特征矩阵</a>
+  <a href="#guard">保障机制</a>
+</nav>
+
+<!-- 横幅 -->
+<header class="hero">
+  <div class="seal">宋 · 孝肃包公</div>
+  <h1>包拯培养计划</h1>
+  <p class="sub">以史为鉴 · 立德树人 · 清心直道 · 言行必一</p>
+  <div class="poem">
+    <em>清心为治本，直道是身谋。</em><br>
+    秀干终成栋，精钢不作钩。<br>
+    仓充鼠雀喜，草尽狐兔愁。<br>
+    史册有遗训，毋贻来者羞。<br>
+    <span style="font-size:.8em;color:#b9a880;">—— 包拯《明志诗》</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="#traits">查看八大特征</a>
+    <a class="btn btn-ghost" href="#phases">三阶段培养方案</a>
+  </div>
+</header>
+
+<!-- 一、人物档案 -->
+<section id="profile">
+  <div class="wrap">
+    <p class="sec-tag">壹 · 人物档案</p>
+    <h2 class="sec-title"><span class="num">01</span>包拯其人与历史定位</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">包拯（999—1062），北宋名臣，中国清官文化的标志性人物。史载其为官二十六载，一身正气、两袖清风，"铁面无私、执法如山"至今传颂。</p>
+    <div class="grid g2" style="margin-top:26px;">
+      <div class="card">
+        <table class="profile-table">
+          <tr><th>姓名</th><td>包拯，字希仁（999—1062）</td></tr>
+          <tr><th>籍贯</th><td>庐州合肥（今安徽合肥）</td></tr>
+          <tr><th>功名</th><td>天圣五年（1027）进士甲科</td></tr>
+          <tr><th>主要职务</th><td>知天长县 → 知端州 → 监察御史 → 知谏院 → 权知开封府 → 御史中丞 → 三司使 → 枢密副使</td></tr>
+          <tr><th>谥号</th><td>孝肃（世称"包青天""阎罗包老"）</td></tr>
+          <tr><th>传世著作</th><td>《包孝肃奏议》十卷</td></tr>
+          <tr><th>家训</th><td>"后世子孙仕宦，有犯赃者，不得放归本家；亡殁之后，不得葬于大茔之中。不从吾志，非吾子孙。"</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:17px;letter-spacing:2px;margin-bottom:6px;">史家评价（选录）</h3>
+        <div class="quote-card"><b>《宋史》</b>："拯立朝刚毅，贵戚宦官为之敛手，闻者皆惮之。""拯性峭直，恶吏苛刻，务敦厚，虽甚嫉恶，而未尝不推以忠恕也。"</div>
+        <div class="quote-card"><b>吴奎《包公墓志铭》</b>："峻节高志，凌乎青云。人或曲随，我直其为；人或善容，我抗其辞。自始及终，言行必一。"</div>
+        <div class="quote-card"><b>民间谚语</b>："关节不到，有阎罗包老。""人以包拯笑比黄河清。"</div>
+        <div class="quote-card"><b>宋人概评</b>："少有孝行，闻于乡里；晚有直节，著在朝廷。"——亦憾其"学问不深，思虑不熟"，为后世培养之鉴。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 二、同类型参照 -->
+<section id="peers">
+  <div class="wrap">
+    <p class="sec-tag">贰 · 横向参照</p>
+    <h2 class="sec-title"><span class="num">02</span>历史上同类型清官官员</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">历代清官廉吏虽时代不同、事迹各异，却共享同一精神谱系。下表选取与包拯同类型的代表人物，作为特征提取的参照系。</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>人物</th><th>朝代</th><th>代表事迹</th><th>突出特质</th></tr></thead>
+        <tbody>
+          <tr><td><b>包拯</b></td><td>北宋</td><td class="quote">七弹王逵、不持一砚归、开开封府正门受诉</td><td>刚毅忠恕、廉洁明察</td></tr>
+          <tr><td><b>狄仁杰</b></td><td>唐</td><td class="quote">斥宰相纵兵杀降、恤民止刑</td><td>爱民敢言、明察善断</td></tr>
+          <tr><td><b>徐有功</b></td><td>唐</td><td class="quote">三被控死罪仍持平恕定罪</td><td>守法忘身、宁死不屈</td></tr>
+          <tr><td><b>赵抃</b></td><td>北宋</td><td class="quote">入蜀单骑、携一鹤自随，所至善治，民思不忘</td><td>简朴惠民、遗爱在民</td></tr>
+          <tr><td><b>唐介</b></td><td>北宋</td><td class="quote">弹劾宰相文彦博，直声动天下</td><td>犯颜敢谏、劲正不阿</td></tr>
+          <tr><td><b>海瑞</b></td><td>明</td><td class="quote">备棺上《直言天下第一事疏》、清丈田亩、推广一条鞭法</td><td>刚峰劲节、清廉苦行</td></tr>
+          <tr><td><b>况钟</b></td><td>明</td><td class="quote">治苏州府惩贪抑豪、与民兴利</td><td>精明强干、除暴安良</td></tr>
+          <tr><td><b>于成龙</b></td><td>清</td><td class="quote">"天下第一廉吏"，日惟粗粝蔬食自给</td><td>苦行廉洁、民爱如父母</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote-card" style="margin-top:18px;"><b>共性提炼</b>：历代清官几乎都具备"忠、孝、廉、刚、明、爱"六项底色，且多经历监察/谏官岗位，以"纠贪劾奸、为民请命"为人生高光。</div>
+  </div>
+</section>
+
+<!-- 三、八大特征 -->
+<section id="traits">
+  <div class="wrap">
+    <p class="sec-tag">叁 · 特征提取</p>
+    <h2 class="sec-title"><span class="num">03</span>包拯式官员的八大核心特征</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">每一项特征均附史料出处与现代素养映射，作为培养计划的课程依据。</p>
+    <div class="grid g3" style="margin-top:30px;">
+      <div class="card trait"><span class="idx">一</span>
+        <h3>清心守廉</h3><span class="src">"清心为治本" · "岁满不持一砚归"</span>
+        <p>在物质诱惑面前保持节制，以清心寡欲为立身之本；生活消费与身份地位相称，绝不以权谋私利。虽贵，衣服器用饮食如布衣时。</p>
+        <div class="map"><b>现代映射：</b>廉洁自律 · 利益冲突回避 · 节俭习惯</div>
+      </div>
+      <div class="card trait"><span class="idx">二</span>
+        <h3>刚直不阿</h3><span class="src">"立朝刚毅" · "人或曲随，我直其为"</span>
+        <p>坚持原则不随波逐流，面对权贵与压力敢于直言进谏、纠正偏差。连续七次上章弹劾酷吏王逵，直指仁宗"固用酷吏，如一路不幸何"。</p>
+        <div class="map"><b>现代映射：</b>原则性 · 抗压表达 · 纠正偏差的勇气</div>
+      </div>
+      <div class="card trait"><span class="idx">三</span>
+        <h3>忠恕爱人</h3><span class="src">"虽甚嫉恶，未尝不推以忠恕也"</span>
+        <p>对恶行零容忍，但对具体的人保有忠恕之心；反对苛察细故、罗织罪名的"酷吏式治理"。三司科率外郡困民，"拯特为置场和市，民得无扰"。</p>
+        <div class="map"><b>现代映射：</b>温度执法 · 反对过度苛察 · 人性化裁量</div>
+      </div>
+      <div class="card trait"><span class="idx">四</span>
+        <h3>明察善断</h3><span class="src">"审验劾奏之" · 割牛舌案</span>
+        <p>重证据、重调查、重逻辑，能透过表象识破诡计；不轻信口供，不滥施威刑。天长县以反向设饵使割牛舌盗自投罗网。</p>
+        <div class="map"><b>现代映射：</b>证据意识 · 逻辑研判 · 审慎决策</div>
+      </div>
+      <div class="card trait"><span class="idx">五</span>
+        <h3>开门便民</h3><span class="src">"开正门，使得至前陈曲直"</span>
+        <p>主动破除官僚壁垒与寻租环节，降低民众求助成本，让公正"触手可及"。权知开封府时撤门吏转呈之弊，拆权贵侵占河道之园榭，疏浚惠民河。</p>
+        <div class="map"><b>现代映射：</b>流程再造 · 减环节降成本 · 服务可达性</div>
+      </div>
+      <div class="card trait"><span class="idx">六</span>
+        <h3>齐家严训</h3><span class="src">"不从吾志，非吾子孙"</span>
+        <p>以家风约束亲属，大义灭亲不徇私：从舅犯法，公堂依法责挞；家训刻石立于堂屋东壁。子包绶、孙包永年皆居官清廉。</p>
+        <div class="map"><b>现代映射：</b>家风建设 · 团队公约 · 亲属与圈子管理</div>
+      </div>
+      <div class="card trait"><span class="idx">七</span>
+        <h3>经世达用</h3><span class="src">"请一切通商贩" · "务实边备"</span>
+        <p>不止于"不破"，更求"立"——懂经济、懂边防、懂民生，能把原则转化为可行的政策方案：通盐商、罢科率、放牧马田赋民、考察冶铁户。</p>
+        <div class="map"><b>现代映射：</b>经济政策能力 · 系统思维 · 建设性方案</div>
+      </div>
+      <div class="card trait"><span class="idx">八</span>
+        <h3>言行一致</h3><span class="src">"自始及终，言行必一"</span>
+        <p>青年时期即确立志向并以一生验证，表里如一、始终不渝。二十三岁拒赴豪富之宴："今妄与之交，岂不为他日累乎"；终身践行"清心""直道"。</p>
+        <div class="map"><b>现代映射：</b>信用管理 · 复盘习惯 · 长期主义</div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:26px;">
+      <div class="card warn-card"><h3>⚠ 局限一：学问思虑之短</h3><p>宋人评"素少学问""学问不深，思虑不熟"。<b>培养启示：</b>须补足系统学习与审慎决策，以学问滋养刚直。</p></div>
+      <div class="card warn-card"><h3>⚠ 局限二：曲法申慈之失</h3><p>袒护属吏、张玉案处置失当，欧阳修讥"蹊田夺牛"。<b>培养启示：</b>原则性与程序正义须统一，爱不可废法。</p></div>
+      <div class="card warn-card"><h3>⚠ 局限三：人治之限</h3><p>清官依赖个人道德而非制度，"人存政举、人亡政息"。<b>培养启示：</b>现代培养须与制度意识、法治精神结合。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 四、培养总纲 -->
+<section id="plan">
+  <div class="wrap">
+    <p class="sec-tag">肆 · 培养总纲</p>
+    <h2 class="sec-title"><span class="num">04</span>培养目标与总体设计</h2>
+    <div class="divider"></div>
+    <p class="sec-desc"><b>培养目标：</b>塑造具备"清（廉洁）、刚（原则）、明（能力）、仁（民本）、恒（定力）"五维素养的现代公职人员/管理者素养模型。培养周期为三个阶段、四年（约 48 个月）制。</p>
+    <div class="grid g4" style="margin-bottom:26px;">
+      <div class="card" style="text-align:center;"><div style="font-size:30px;color:var(--cinnabar);font-weight:800;">清</div><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">廉洁节制<br>清心为治本</p></div>
+      <div class="card" style="text-align:center;"><div style="font-size:30px;color:var(--cinnabar);font-weight:800;">刚</div><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">原则定力<br>立朝刚毅</p></div>
+      <div class="card" style="text-align:center;"><div style="font-size:30px;color:var(--cinnabar);font-weight:800;">明</div><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">调查研判<br>明察秋毫</p></div>
+      <div class="card" style="text-align:center;"><div style="font-size:30px;color:var(--cinnabar);font-weight:800;">仁</div><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">民本忠恕<br>务敦厚</p></div>
+      <div class="card" style="text-align:center;"><div style="font-size:30px;color:var(--cinnabar);font-weight:800;">恒</div><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">言行一致<br>自始及终</p></div>
+    </div>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>阶段</th><th>时间</th><th>主题</th><th>对应包拯人生阶段</th></tr></thead>
+        <tbody>
+          <tr><td><b>第一阶段 · 筑基</b></td><td>第 1–12 月</td><td>立志 · 修身 · 察俗</td><td>早年孝行、明志诗、天长/端州任职</td></tr>
+          <tr><td><b>第二阶段 · 历练</b></td><td>第 13–30 月</td><td>临事 · 断务 · 纠偏</td><td>台谏御史、弹劾权贵、开封府治</td></tr>
+          <tr><td><b>第三阶段 · 贯通</b></td><td>第 31–48 月</td><td>经世 · 齐家 · 垂范</td><td>三司使、枢密副使、家训传世</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g4" style="margin-top:22px;">
+      <div class="card"><b style="color:var(--cinnabar-dark);">原则一 · 德法并举</b><p style="font-size:14px;margin-top:6px;">道德自律（清心直道）与规则意识（程序正义）并重。</p></div>
+      <div class="card"><b style="color:var(--cinnabar-dark);">原则二 · 知信行统一</b><p style="font-size:14px;margin-top:6px;">每一特征配"学（认知）—析（案例）—行（实践）—评（考核）"四环节。</p></div>
+      <div class="card"><b style="color:var(--cinnabar-dark);">原则三 · 正反对照</b><p style="font-size:14px;margin-top:6px;">既学正面典型（包拯、海瑞），也鉴反面教训（苛吏、贪吏、"曲法申慈"）。</p></div>
+      <div class="card"><b style="color:var(--cinnabar-dark);">原则四 · 古为今用</b><p style="font-size:14px;margin-top:6px;">历史特征翻译为现代岗位能力，不照搬封建忠君范畴。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 五、分阶段方案 -->
+<section id="phases">
+  <div class="wrap">
+    <p class="sec-tag">伍 · 分阶段方案</p>
+    <h2 class="sec-title"><span class="num">05</span>三阶段培养方案</h2>
+    <div class="divider"></div>
+    <div class="timeline" style="margin-top:30px;">
+      <div class="tl-item">
+        <span class="phase-tag">第一阶段 · 筑基期（第 1–12 月）</span>
+        <h3>"清心为治本，直道是身谋"</h3>
+        <p class="goal"><b>目标：</b>立志成才、涵养品德、熟悉基层、养成廉洁习惯。</p>
+        <div class="module"><b>M1 立志明志</b>撰写个人"明志诗/座右铭"，确立职业价值观；学习传统家规家训文化。<span class="src">史料映射：包拯 39 岁明志诗 · 家规传统</span><span class="exam">考核：提交《我的治事座右铭》并公开宣讲</span></div>
+        <div class="module"><b>M2 经典研读</b>精读《宋史·包拯传》《明史·海瑞传》及清官研究选编；通读一部基础法典/规章。<span class="src">史料映射："素少学问"之憾 → 以系统学习补之</span><span class="exam">考核：读书笔记 ≥10 篇，闭卷测验 ≥85 分</span></div>
+        <div class="module"><b>M3 廉洁养成</b>财产申报、利益冲突回避、公务消费边界训练；"不持一砚"情景模拟。<span class="src">史料映射：端州去砚、布衣饮食</span><span class="exam">考核：廉洁承诺书 + 情景判断测试</span></div>
+        <div class="module"><b>M4 基层蹲点</b>到窗口单位/乡镇街道锻炼 ≥3 个月，直接接待群众诉求。<span class="src">史料映射：知天长县、亲民形象</span><span class="exam">考核：基层调研报告 1 份</span></div>
+        <div class="module"><b>M5 孝亲修身</b>家风建设：整理家书、立家规，体会"孝—廉"相通之理。<span class="src">史料映射：辞官养亲、庐墓终丧、孝肃谥号</span><span class="exam">考核：家庭家风分享会</span></div>
+        <div class="exit"><b>阶段出口标准：</b>完成廉洁承诺签署；基层调研获单位采纳建议 ≥1 条；经典测验达标。</div>
+      </div>
+      <div class="tl-item">
+        <span class="phase-tag">第二阶段 · 历练期（第 13–30 月）</span>
+        <h3>"立朝刚毅，贵戚敛手"</h3>
+        <p class="goal"><b>目标：</b>在复杂矛盾中锻炼原则性、判断力与抗压能力。</p>
+        <div class="module"><b>M6 监督执纪模拟</b>参与督查、审计、巡察或合规审查工作；学写监察报告。<span class="src">史料映射：七弹王逵、弹劾张尧佐/宋祁</span><span class="exam">考核：独立或参与完成审查项目 ≥2 项</span></div>
+        <div class="module"><b>M7 疑难案件研判</b>案例研讨：证据链、逻辑推理、避免先入为主；模拟听证与答辩。<span class="src">史料映射：割牛舌案推理、伪地券审验</span><span class="exam">考核：案例分析报告 ≥3 份，模拟听证评分</span></div>
+        <div class="module"><b>M8 抗压与直言</b>情景演练：在利益集团压力下坚持意见；"面折"而不失礼的沟通艺术。<span class="src">史料映射：面折廷争、"笑比黄河清"</span><span class="exam">考核：360 度评价 + 导师评语</span></div>
+        <div class="module"><b>M9 便民改革实践</b>主导或参与一项"减环节、降成本、提速办"的流程改进。<span class="src">史料映射：开正门受诉、拆园榭疏河</span><span class="exam">考核：流程改进落地并量化提效</span></div>
+        <div class="module"><b>M10 挫折教育</b>学习包拯两落两起（坐失保任、欧阳修劾其"蹊田夺牛"）；建立"被批评后的复盘"机制。<span class="src">史料映射：知池州复官、家居避命</span><span class="exam">考核：每遭批评/失败提交 1 份复盘报告</span></div>
+        <div class="exit"><b>阶段出口标准：</b>至少 1 项改革成果落地；审查项目无程序瑕疵；挫折复盘 ≥3 篇。</div>
+      </div>
+      <div class="tl-item">
+        <span class="phase-tag">第三阶段 · 贯通期（第 31–48 月）</span>
+        <h3>"峻节高志，言行必一"</h3>
+        <p class="goal"><b>目标：</b>从"独善"走向"兼善"，形成治理方略与传帮带能力。</p>
+        <div class="module"><b>M11 经济民生实务</b>财政、采购/资产、区域经济专题；提出至少 1 项系统性建议。<span class="src">史料映射：通商贩、罢科率、放牧田赋民</span><span class="exam">考核：政策建议被采纳或获批示</span></div>
+        <div class="module"><b>M12 统筹与平衡</b>学习"曲法申慈"的边界：原则性 vs 灵活性；掌握合法合情的裁量方法。<span class="src">史料映射：张玉案、护吏之失的教训</span><span class="exam">考核：裁量边界案例辩论</span></div>
+        <div class="module"><b>M13 带团队垂范</b>担任导师带教新人；把家训精神转化为团队公约。<span class="src">史料映射：子孙皆廉、家训刻石</span><span class="exam">考核：所带新人考核优良率、团队公约落地</span></div>
+        <div class="module"><b>M14 立言传世</b>撰写一篇"奏议式"政论/年度总结；公开讲授一次廉政课。<span class="src">史料映射：《包孝肃奏议》十五卷</span><span class="exam">考核：文章发表或宣讲 ≥1 次</span></div>
+        <div class="module"><b>M15 终考答辩</b>综合答辩："假如我是包拯"主题述职，对照八大特征自评互评。<span class="src">史料映射：吴奎墓志"自始及终，言行必一"</span><span class="exam">考核：答辩委员会评分 ≥85</span></div>
+        <div class="exit"><b>阶段出口标准：</b>政策建议获采纳；团队公约运行 ≥6 个月；终考达标授予"孝肃式素养证书"（内部荣誉）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 六、特征矩阵 -->
+<section id="matrix">
+  <div class="wrap">
+    <p class="sec-tag">陆 · 速查矩阵</p>
+    <h2 class="sec-title"><span class="num">06</span>八特征 × 培养矩阵</h2>
+    <div class="divider"></div>
+    <div class="table-scroll" style="margin-top:24px;">
+      <table class="data matrix">
+        <thead><tr><th>#</th><th>特征</th><th>核心史料语句</th><th>培养重点</th><th>关键考核</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>清心守廉</td><td class="quote">岁满不持一砚归</td><td>利益冲突回避、节俭习惯</td><td>廉洁测试</td></tr>
+          <tr><td>2</td><td>刚直不阿</td><td class="quote">人或曲随，我直其为</td><td>压力下的原则表达</td><td>360 度评价</td></tr>
+          <tr><td>3</td><td>忠恕爱人</td><td class="quote">未尝不推以忠恕也</td><td>反对苛察、温度执法</td><td>群众满意度</td></tr>
+          <tr><td>4</td><td>明察善断</td><td class="quote">审验劾奏之</td><td>证据与逻辑训练</td><td>案例研判</td></tr>
+          <tr><td>5</td><td>开门便民</td><td class="quote">开正门使陈曲直</td><td>流程再造意识</td><td>提效成果</td></tr>
+          <tr><td>6</td><td>齐家严训</td><td class="quote">不从吾志非吾子孙</td><td>家风与团队公约</td><td>带教成果</td></tr>
+          <tr><td>7</td><td>经世达用</td><td class="quote">请一切通商贩</td><td>经济政策能力</td><td>建议采纳</td></tr>
+          <tr><td>8</td><td>言行一致</td><td class="quote">自始及终言行必一</td><td>复盘与信用管理</td><td>终考答辩</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 七、保障机制 -->
+<section id="guard">
+  <div class="wrap">
+    <p class="sec-tag">柒 · 保障机制</p>
+    <h2 class="sec-title"><span class="num">07</span>师资保障与预期成效</h2>
+    <div class="divider"></div>
+    <div class="grid g2" style="margin-top:24px;">
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:12px;">保障机制</h3>
+        <div class="module"><b>导师制</b>双导师制：德业导师 + 业务导师（对应包拯之母"清心直道"之教与范仲淹等同僚诤友）。</div>
+        <div class="module"><b>案例库</b>"包拯—海瑞—狄仁杰—于成龙"正面案例库 + "苛吏、贪吏、曲法"反面案例库。</div>
+        <div class="module"><b>训诫仪式</b>入职/晋升时宣读家训式誓词："犯赃者，不得放归本家"转译为现代版《廉洁履职誓词》。</div>
+        <div class="module"><b>动态淘汰</b>对照八大特征每半年自评 + 他评一次，连续两次不达标者调整培养方案。</div>
+        <div class="module"><b>现代转化</b>剔除"忠君"等历史范畴，保留"为民、守正、廉洁、明察、坚韧"普适价值；强调现代法治与制度约束高于个人道德。</div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:12px;">预期成效</h3>
+        <div class="module"><b>① 廉洁行为</b>形成稳定的廉洁自律行为习惯（对应"不持一砚"）。</div>
+        <div class="module"><b>② 原则勇气</b>具备在压力下坚持原则、纠正偏差的勇气与方法（对应"立朝刚毅"）。</div>
+        <div class="module"><b>③ 专业能力</b>掌握调查、研判、裁量的专业能力（对应"明察善断"）。</div>
+        <div class="module"><b>④ 改革成果</b>产出至少 1 项可检验的便民/增效改革成果（对应"开门便民"）。</div>
+        <div class="module"><b>⑤ 文化传承</b>形成可传承的家风/团队文化（对应"家训刻石"）。</div>
+      </div>
+    </div>
+    <div class="quote-card" style="margin-top:22px;"><b>结语</b>：包拯的可贵，不在神机妙探的传说，而在"清心直道"四字贯穿一生，并在嫉恶如仇中不失忠恕。培养计划之目的，是让千年前的"阎罗包老"精神，转化为今日可学可行的职业品格。</div>
+  </div>
+</section>
+
+<footer>
+  <div class="srcs">
+    资料来源：《宋史·卷三百十六·包拯传》《续资治通鉴长编》、白寿彝《中国通史》包拯章、中央纪委网站包拯家训专题、
+    《湖湘论坛》《内江师范学院学报》清官研究论文、上海社科院殷啸虎《正史中的包拯》等。
+  </div>
+  <div>本页面为历史文化视角的素养拆解展示 · 包拯培养计划 · 以史为鉴 立德树人</div>
+</footer>
+
+<a class="backtop" href="#top" title="回到顶部">↑</a>
+
+</body>
+</html>
