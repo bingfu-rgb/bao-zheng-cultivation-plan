@@ -430,7 +430,13 @@ footer .srcs{max-width:860px;margin:0 auto 14px;color:#9a8f78;font-size:12.5px;}
   <div>本页面为历史文化视角的素养拆解展示 · 包拯培养计划 · 以史为鉴 立德树人</div>
 </footer>
 
-<a class="backtop" href="#top" title="回到顶部">↑</a>
+<a class="backtop" href="#" id="backtop" title="回到顶部">↑</a>
+<script>
+document.getElementById('backtop').addEventListener('click', function(e){
+  e.preventDefault();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
 
 </body>
 </html>
