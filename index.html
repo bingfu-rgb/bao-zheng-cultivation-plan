@@ -141,6 +141,15 @@ footer{background:var(--ink);color:#c9bda5;text-align:center;padding:40px 20px;f
 footer .srcs{max-width:860px;margin:0 auto 14px;color:#9a8f78;font-size:12.5px;}
 .backtop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--cinnabar);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;box-shadow:0 4px 14px rgba(124,29,29,.4);opacity:.85;z-index:60;}
 .backtop:hover{opacity:1;}
+/* ===== 同心圆模型 ===== */
+.circles-wrap{display:flex;flex-wrap:wrap;gap:34px;align-items:center;justify-content:center;margin-top:26px;}
+.circles-svg{flex:0 1 560px;max-width:100%;height:auto;}
+.circles-legend{flex:1 1 320px;min-width:280px;}
+.legend-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;font-size:14px;}
+.legend-item .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;}
+.legend-item b{color:var(--ink);}
+.legend-item p{color:var(--muted);font-size:13px;margin-top:4px;}
+.svg-label{font-family:"Noto Serif SC","STSong",serif;}
 @media (max-width:640px){
   .nav{gap:10px;}
   section{padding:48px 0 42px;}
@@ -159,6 +168,9 @@ footer .srcs{max-width:860px;margin:0 auto 14px;color:#9a8f78;font-size:12.5px;}
   <a href="#plan">培养总纲</a>
   <a href="#phases">分阶段方案</a>
   <a href="#matrix">特征矩阵</a>
+  <a href="#extend">延伸能力</a>
+  <a href="#team">团队方案</a>
+  <a href="#circles">同心圆模型</a>
   <a href="#guard">保障机制</a>
 </nav>
 
@@ -394,11 +406,150 @@ footer .srcs{max-width:860px;margin:0 auto 14px;color:#9a8f78;font-size:12.5px;}
   </div>
 </section>
 
-<!-- 七、保障机制 -->
+<!-- 七、延伸能力 -->
+<section id="extend">
+  <div class="wrap">
+    <p class="sec-tag">柒 · 延伸能力</p>
+    <h2 class="sec-title"><span class="num">07</span>包拯还应具备的六项能力</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">八大特征解决了"品格与立场"问题，但要真正担当大任——尤其是培养接班人、组建团队——包拯还应具备以下六项<b>可迁移的现代能力</b>。每一项均从史料中的"遗憾"或"短板"反推而来。德为才之帅，才为德之资。</p>
+    <div class="table-scroll" style="margin-top:24px;">
+      <table class="data">
+        <thead><tr><th>#</th><th>延伸能力</th><th>史料依据（短板/遗憾）</th><th>现代转化</th></tr></thead>
+        <tbody>
+          <tr><td>九</td><td><b>系统学习力</b></td><td class="quote">"素少学问""学问不深，思虑不熟"</td><td>终身学习、政策理论功底、复盘式阅读</td></tr>
+          <tr><td>十</td><td><b>审慎决策力</b></td><td class="quote">张玉案处置失当、护吏被劾"曲法申慈"</td><td>决策方法论、风险评估、灰度裁量边界</td></tr>
+          <tr><td>十一</td><td><b>沟通艺术</b></td><td class="quote">"有所关白，喜面折辱人"——直言有余而方式欠佳</td><td>非暴力沟通、向上管理、说服力训练</td></tr>
+          <tr><td>十二</td><td><b>团队协作力</b></td><td class="quote">"平居无私书，故人、亲党皆绝之"——孤臣形象</td><td>团队建设、影响力网络、跨部门协同</td></tr>
+          <tr><td>十三</td><td><b>制度思维</b></td><td class="quote">清官依赖个人道德，"人存政举、人亡政息"</td><td>制度化建设、流程设计、机制固化</td></tr>
+          <tr><td>十四</td><td><b>身心韧性</b></td><td class="quote">两落两起，终因积劳病逝于任上</td><td>情绪管理、压力调适、可持续工作方式</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quote-card" style="margin-top:18px;"><b>与八大特征的关系</b>：八大特征是"德"（立身之本），六项延伸能力是"才"（成事之基）。培养接班人与组建团队，须德材并举。</div>
+  </div>
+</section>
+
+<!-- 八、团队方案 -->
+<section id="team">
+  <div class="wrap">
+    <p class="sec-tag">捌 · 团队方案</p>
+    <h2 class="sec-title"><span class="num">08</span>包拯团队组建方案</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">包拯一生并非孤军奋战：有诤友唐介、张择行同弹权幸，有"江东三虎"这样的干才部属，有其母"清心直道"之教的家学渊源。一个"包拯式"的领导者，身边应当有一支结构合理、刚柔相济的团队。</p>
+    <div class="grid g3" style="margin-top:24px;">
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:10px;">🎯 团队定位</h3>
+        <p style="font-size:14px;"><b>使命</b>：扬清抑浊、匡正时弊、为民兴利。<br><b>愿景</b>：成为最具公信力与战斗力的"清风团队"。<br><b>价值观</b>：清、正、明、仁、恒。</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:10px;">🏛 三层结构</h3>
+        <p style="font-size:14px;"><b>核心层（内圆）</b>：团队之魂——确立价值观、把方向、做决断（1–2 人）。<br><b>骨干层（中圆）</b>：团队之柱——独当一面的专业能力（4–6 人）。<br><b>辅助层（外圆）</b>：团队之翼——专业支撑与放大（项目制）。</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:10px;">🎭 史料原型</h3>
+        <p style="font-size:14px;">核心：包拯、包母之教；骨干：唐介（敢言）、狄仁杰（明断）、海瑞（苦行）、赵抃（惠民）；辅助：公孙策（参谋）、王朝马汉（执行）、展昭（护卫）——文学职能映射，非史实。</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px;">
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:10px;">选人标准（一票否决：贪腐）</h3>
+        <div class="module"><b>核心层</b>信念如铁、言行一致；次要：学问深思、统筹能力。</div>
+        <div class="module"><b>骨干层</b>某项专业能力突出（明察/敢言/务实）；次要：刚正担当、群众公认。</div>
+        <div class="module"><b>辅助层</b>踏实可靠、守规矩；次要：一技之长（文书/技术/沟通）。</div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--cinnabar-dark);font-size:16.5px;margin-bottom:10px;">六大团队机制</h3>
+        <div class="module"><b>① 家训公约</b>仿《包氏家训》立团队公约上墙，全员签署。</div>
+        <div class="module"><b>② 双导师制</b>德业导师 + 业务导师，传承"清心直道"。</div>
+        <div class="module"><b>③ 面折机制</b>内部直言相谏，会议不设禁区，对事不对人。</div>
+        <div class="module"><b>④ 复盘制度</b>每遭挫折提交复盘报告，把失败转化为组织能力。</div>
+        <div class="module"><b>⑤ 正反案例库</b>正面（包拯—海瑞—狄仁杰—于成龙）与反面双库。</div>
+        <div class="module"><b>⑥ 接班人梯队</b>核心层须 ≥2 名合格备份，避免"人亡政息"。</div>
+      </div>
+    </div>
+    <div class="quote-card" style="margin-top:18px;"><b>团队文化画像</b>：对外如"包弹"——凡有玷缺者必发声；对内如"家常"——严管与厚爱结合，疾恶如仇不失忠恕；对事如"开封府"——大开正门，流程透明，让服务对象"至前陈曲直"。</div>
+  </div>
+</section>
+
+<!-- 九、同心圆能力模型 -->
+<section id="circles">
+  <div class="wrap">
+    <p class="sec-tag">玖 · 同心圆模型</p>
+    <h2 class="sec-title"><span class="num">09</span>同心圆能力模型（接班人与团队参考）</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">以三个同心圆呈现包拯式人才的能力结构：<b>最内圈</b>是包拯最重要的一个特点（一票否决），<b>中间圈</b>是必须具备的能力指标（骨干层硬指标），<b>最外圈</b>是次要的辅助型能力指标。此模型作为培养接班人和组建团队的参考。</p>
+    <div class="circles-wrap">
+      <svg class="circles-svg" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="包拯能力同心圆模型">
+        <!-- 外圆：辅助能力 -->
+        <circle cx="320" cy="320" r="278" fill="#f3ecdd" stroke="#b98a2f" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- 中圆：必备能力 -->
+        <circle cx="320" cy="320" r="192" fill="#f7e8d8" stroke="#a62b2b" stroke-width="2.5"/>
+        <!-- 内圆：核心特质 -->
+        <circle cx="320" cy="320" r="106" fill="#a62b2b" stroke="#7c1d1d" stroke-width="3"/>
+        <!-- 内圆文字 -->
+        <text x="320" y="298" text-anchor="middle" class="svg-label" fill="#fff" font-size="24" font-weight="700" letter-spacing="3">刚直不阿</text>
+        <text x="320" y="330" text-anchor="middle" class="svg-label" fill="#fff" font-size="24" font-weight="700" letter-spacing="3">清正廉洁</text>
+        <text x="320" y="362" text-anchor="middle" class="svg-label" fill="#e9b8a8" font-size="14">"立朝刚毅 · 不持一砚归"</text>
+        <text x="320" y="384" text-anchor="middle" class="svg-label" fill="#e9b8a8" font-size="13">核心特质 · 一票否决</text>
+        <!-- 中圆标签（顶部） -->
+        <text x="320" y="152" text-anchor="middle" class="svg-label" fill="#7c1d1d" font-size="15" font-weight="700" letter-spacing="2">中圆 · 必备能力指标</text>
+        <!-- 中圆能力点（半径192，7项，从顶部起每51.4°一个） -->
+        <g class="svg-label" font-size="13.5" fill="#5a3a1a">
+          <circle cx="320" cy="128" r="4.5" fill="#a62b2b"/>
+          <text x="320" y="112" text-anchor="middle">明察善断</text>
+          <circle cx="470.1" cy="200.3" r="4.5" fill="#a62b2b"/>
+          <text x="484" y="196" text-anchor="start">忠恕爱人</text>
+          <circle cx="507.2" cy="362.7" r="4.5" fill="#a62b2b"/>
+          <text x="521" y="368" text-anchor="start">开门便民</text>
+          <circle cx="403.3" cy="493" r="4.5" fill="#a62b2b"/>
+          <text x="414" y="512" text-anchor="start">经世达用</text>
+          <circle cx="236.7" cy="493" r="4.5" fill="#a62b2b"/>
+          <text x="226" y="512" text-anchor="end">系统学习力</text>
+          <circle cx="132.8" cy="362.7" r="4.5" fill="#a62b2b"/>
+          <text x="119" y="368" text-anchor="end">审慎决策力</text>
+          <circle cx="169.9" cy="200.3" r="4.5" fill="#a62b2b"/>
+          <text x="156" y="196" text-anchor="end">言行一致</text>
+        </g>
+        <!-- 外圆标签（顶部） -->
+        <text x="320" y="66" text-anchor="middle" class="svg-label" fill="#8a6a1f" font-size="15" font-weight="700" letter-spacing="2">外圆 · 辅助能力指标</text>
+        <!-- 外圆能力点（半径278，6项，每60°一个） -->
+        <g class="svg-label" font-size="13.5" fill="#6b5a2a">
+          <circle cx="320" cy="42" r="4.5" fill="#b98a2f"/>
+          <text x="320" y="26" text-anchor="middle">沟通艺术</text>
+          <circle cx="560.5" cy="181" r="4.5" fill="#b98a2f"/>
+          <text x="572" y="176" text-anchor="start">团队协作力</text>
+          <circle cx="560.5" cy="459" r="4.5" fill="#b98a2f"/>
+          <text x="572" y="468" text-anchor="start">制度思维</text>
+          <circle cx="320" cy="598" r="4.5" fill="#b98a2f"/>
+          <text x="320" y="622" text-anchor="middle">身心韧性</text>
+          <circle cx="79.5" cy="459" r="4.5" fill="#b98a2f"/>
+          <text x="68" y="468" text-anchor="end">齐家垂范</text>
+          <circle cx="79.5" cy="181" r="4.5" fill="#b98a2f"/>
+          <text x="68" y="176" text-anchor="end">宣传传播</text>
+        </g>
+        <!-- 圈层说明角标 -->
+        <text x="320" y="636" text-anchor="middle" class="svg-label" fill="#8a7a5a" font-size="12">内圆定取舍 · 中圆定骨干 · 外圆定辅助</text>
+      </svg>
+      <div class="circles-legend">
+        <div class="legend-item"><span class="dot" style="background:#a62b2b;"></span><b>内圆 · 核心特质（最重要）</b>
+          <p>刚直不阿 · 清正廉洁——二者合一即"铁面无私"。其余能力皆可培养，唯品格不可速成；选人时此项一票否决。包拯"素少学问"仍是清官典范，正因其品格立得住。</p></div>
+        <div class="legend-item"><span class="dot" style="background:#f7e8d8;border:1.5px solid #a62b2b;"></span><b>中圆 · 必备能力指标（骨干层）</b>
+          <p>明察善断、忠恕爱人、开门便民、经世达用、系统学习力、审慎决策力、言行一致——共 7 项硬指标，骨干层须至少精通 2 项，其余达标即可。</p></div>
+        <div class="legend-item"><span class="dot" style="background:#f3ecdd;border:1.5px dashed #b98a2f;"></span><b>外圆 · 辅助能力指标（次要）</b>
+          <p>沟通艺术、团队协作力、制度思维、身心韧性、齐家垂范、宣传传播——共 6 项，不要求人人精通，团队整体覆盖即可，可项目制协作或外部专家补足。</p></div>
+        <div class="legend-item"><span class="dot" style="background:#1a1a2e;"></span><b>模型应用</b>
+          <p>接班人选拔：先验内圆（一票否决）→ 再考中圆（≥5 项达标）→ 外圆加分。团队组建：核心层守内圆、骨干层对标中圆、辅助层覆盖外圆。培养排序：内圆靠家风训导（长期）、中圆靠岗位历练（中期）、外圆靠项目协作（短期）。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 十、保障机制 -->
 <section id="guard">
   <div class="wrap">
-    <p class="sec-tag">柒 · 保障机制</p>
-    <h2 class="sec-title"><span class="num">07</span>师资保障与预期成效</h2>
+    <p class="sec-tag">拾 · 保障机制</p>
+    <h2 class="sec-title"><span class="num">10</span>师资保障与预期成效</h2>
     <div class="divider"></div>
     <div class="grid g2" style="margin-top:24px;">
       <div class="card">
